@@ -1,7 +1,4 @@
-import {
-  installTagNumberSearchCondition,
-  registerTagNumberColumn,
-} from "./modules/tagNumber";
+import { registerTagNumberColumn } from "./modules/tagNumber";
 import { createZToolkit } from "./utils/ztoolkit";
 
 async function onStartup() {
@@ -11,7 +8,6 @@ async function onStartup() {
     Zotero.uiReadyPromise,
   ]);
 
-  addon.data.restoreSearchConditions = installTagNumberSearchCondition();
   addon.data.tagNumberColumnDataKey = registerTagNumberColumn();
 
   // Mark initialized as true to confirm plugin loading status
@@ -34,9 +30,6 @@ function onShutdown(): void {
     Zotero.ItemTreeManager.refreshColumns();
     addon.data.tagNumberColumnDataKey = false;
   }
-
-  addon.data.restoreSearchConditions?.();
-  addon.data.restoreSearchConditions = undefined;
 
   ztoolkit.unregisterAll();
   // Remove addon object

@@ -2,17 +2,18 @@
 
 ![NTags icon](addon/content/icons/tag-icon-96.png)
 
-Minimal Zotero plugin that adds:
+Minimal Zotero 10 plugin that adds:
 
 - a sortable `Tag Number` column to the item tree
-- a `Tag Number` condition in Advanced Search
 
-Requires Zotero 7 or newer. The current release is marked compatible through
-Zotero 9.0.x.
+Requires Zotero 10.0.x.
 
 The item-tree column is hidden by default and can be enabled from the column
-picker. The advanced-search condition supports `is`, `is not`, `is less than`,
-and `is greater than`.
+picker. For advanced searches, use Zotero 10's built-in `Number of Tags`
+condition, which supports `is`, `is not`, `is less than`, and `is greater than`.
+
+Saved searches created with the custom `Tag Number` condition from an earlier
+NTags release must be recreated with Zotero's `Number of Tags` condition.
 
 ## Installation
 
@@ -21,9 +22,9 @@ from Zotero's Add-ons Manager.
 
 ## Usage
 
-Enable the `Tag Number` column from the item-tree column picker. Use the same
-`Tag Number` field in Advanced Search to find items by the number of assigned
-tags.
+Enable the `Tag Number` column from the item-tree column picker. Use Zotero's
+`Number of Tags` condition in Advanced Search to find items by the number of
+assigned tags.
 
 ## Development
 

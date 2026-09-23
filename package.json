@@ -1,8 +1,8 @@
 {
   "name": "zotero-ntags",
   "type": "module",
-  "version": "0.1.3",
-  "description": "Adds a sortable tag-count column and tag-count advanced-search condition to Zotero.",
+  "version": "0.2.0",
+  "description": "Adds a sortable tag-count column to Zotero 10.",
   "config": {
     "addonName": "NTags",
     "addonID": "zotero-ntags@nexdep.com",

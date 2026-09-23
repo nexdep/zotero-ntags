@@ -9,7 +9,6 @@ class Addon {
     // Env type, see build.js
     env: "development" | "production";
     initialized?: boolean;
-    restoreSearchConditions?: () => void;
     tagNumberColumnDataKey?: string | false;
     ztoolkit: ZToolkit;
   };
