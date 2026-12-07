@@ -1,7 +1,7 @@
 {
   "name": "zotero-ntags",
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Adds a sortable tag-count column to Zotero 10.",
   "config": {
     "addonName": "NTags",
