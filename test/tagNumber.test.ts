@@ -1,5 +1,9 @@
 import { assert } from "chai";
-import { getItemTagCount, getSortableTagCount } from "../src/modules/tagNumber";
+import {
+  getItemIDsFromItemTagIDs,
+  getItemTagCount,
+  getSortableTagCount,
+} from "../src/modules/tagNumber";
 
 describe("tag number", function () {
   it("counts item tags", function () {
@@ -20,5 +24,13 @@ describe("tag number", function () {
       "0000000010",
     ]);
     assert.deepEqual([...sortableCounts].sort(), sortableCounts);
+  });
+
+  it("extracts unique item IDs from item-tag notifier IDs", function () {
+    assert.deepEqual(
+      getItemIDsFromItemTagIDs(["12-3", "12-4", "7-3"]),
+      [12, 7],
+    );
+    assert.deepEqual(getItemIDsFromItemTagIDs(["bad", "0-1", ""]), []);
   });
 });

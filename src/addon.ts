@@ -10,6 +10,8 @@ class Addon {
     env: "development" | "production";
     initialized?: boolean;
     tagNumberColumnDataKey?: string | false;
+    tagNumberNotifierID?: string;
+    startupError?: unknown;
     ztoolkit: ZToolkit;
   };
   // Lifecycle hooks

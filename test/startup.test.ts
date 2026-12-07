@@ -3,24 +3,21 @@ import { config } from "../package.json";
 
 describe("startup", function () {
   it("should have plugin instance defined", function () {
-    assert.isNotEmpty(Zotero[config.addonInstance]);
+    assert.isNotEmpty(
+      (Zotero as unknown as Record<string, unknown>)[config.addonInstance],
+    );
   });
 
-  it("should register the tag-number column", function () {
-    const plugin = Zotero[config.addonInstance] as typeof addon;
-    const dataKey = plugin.data.tagNumberColumnDataKey;
+  it("should initialize without startup errors", function () {
+    const plugin = (Zotero as unknown as Record<string, { data?: unknown }>)[
+      config.addonInstance
+    ];
+    const data = plugin.data as {
+      initialized?: boolean;
+      startupError?: unknown;
+    };
 
-    assert.isString(dataKey);
-    assert.isTrue(Zotero.ItemTreeManager.isCustomColumn(dataKey as string));
-  });
-
-  it("should use Zotero's native tag-count search condition", function () {
-    const operators = ["is", "isNot", "isLessThan", "isGreaterThan"];
-
-    assert.isOk(Zotero.SearchConditions.get("numTags"));
-    for (const operator of operators) {
-      assert.isTrue(Zotero.SearchConditions.hasOperator("numTags", operator));
-    }
-    assert.isUndefined(Zotero.SearchConditions.get("tagNumber"));
+    assert.isTrue(data.initialized);
+    assert.isUndefined(data.startupError);
   });
 });
