@@ -36,3 +36,43 @@ export function registerTagNumberColumn(): string | false {
   Zotero.ItemTreeManager.refreshColumns();
   return registeredDataKey;
 }
+
+/**
+ * Extracts unique item IDs from "itemID-tagID" item-tag notifier IDs.
+ */
+export function getItemIDsFromItemTagIDs(
+  ids: Array<string | number>,
+): number[] {
+  const itemIDs = new Set<number>();
+  for (const id of ids) {
+    const itemID = Number(String(id).split("-")[0]);
+    if (Number.isInteger(itemID) && itemID > 0) {
+      itemIDs.add(itemID);
+    }
+  }
+  return [...itemIDs];
+}
+
+/**
+ * Zotero caches item-tree row values (including plugin columns) and only
+ * clears that cache on item "modify"/"refresh". Library-wide tag deletions
+ * emit only "item-tag" events, so trigger an item refresh to keep the tag
+ * count current.
+ */
+export function registerTagNumberNotifier(): string {
+  return Zotero.Notifier.registerObserver(
+    {
+      notify: async (_event, type, ids) => {
+        if (type !== "item-tag") {
+          return;
+        }
+        const itemIDs = getItemIDsFromItemTagIDs(ids);
+        if (itemIDs.length) {
+          await Zotero.Notifier.trigger("refresh", "item", itemIDs);
+        }
+      },
+    },
+    ["item-tag"],
+    "ntags-tag-count",
+  );
+}

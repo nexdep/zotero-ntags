@@ -6,7 +6,7 @@ Minimal Zotero 10 plugin that adds:
 
 - a sortable `Tag Number` column to the item tree
 
-Requires Zotero 10.0.x.
+Requires Zotero 10 and is marked compatible through Zotero 11.x.
 
 The item-tree column is hidden by default and can be enabled from the column
 picker. For advanced searches, use Zotero 10's built-in `Number of Tags`
